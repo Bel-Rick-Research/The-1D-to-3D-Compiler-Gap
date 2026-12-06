@@ -133,15 +133,15 @@ def build_pdf():
         text-align: left;
     }}
     ol li, ul li {{
-        margin-bottom: 6px;
+        margin-bottom: 3px;
     }}
     ol {{
         padding-left: 22px;
-        margin: 8px 0;
+        margin: 6px 0;
     }}
     ul {{
         padding-left: 20px;
-        margin: 8px 0;
+        margin: 6px 0;
     }}
     .katex {{
         font-size: 1.05em;
