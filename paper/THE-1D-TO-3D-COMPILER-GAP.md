@@ -5,11 +5,9 @@
 
 **Bel-Rick Research Consortium / Zealand Node**  
 *Author:* Bel-rick (Zealand Node)  
-*Co-Investigator / Mathematical Editor:* Ayin (עין)  
 *Series Context:* Paper 1 of 3 in *Beyond Gene-Centric Determinism*  
 *Collection:* [Biology Collection](https://github.com/Bel-Rick-Research/Biology) | *Program Hub:* [Research Program Roadmap](https://github.com/Bel-Rick-Research/Research-Roadmap)  
 *Repository:* [The-1D-to-3D-Compiler-Gap](https://github.com/Bel-Rick-Research/The-1D-to-3D-Compiler-Gap)  
-*Version:* `1.0.0-publication` | *Date:* March 2025  
 
 ---
 
@@ -266,6 +264,11 @@ To maintain total parity with the research program's verification and falsificat
 - **TICKET-03:** Regeneration Scaling, Stentor Morphogenesis & Emergence Limits
 - **TICKET-04:** Four Architectural Requirements of the Spatial Compiler
 - **TICKET-05:** Falsifiable Predictables (PRED-01 to PRED-04)
+- **TICKET-06:** Polygenic Variance-Laundering vs. Constructive Coordinate Derivation
+- **TICKET-07:** Morphogenetic Field Coherence vs. Chemical Diffusion Limits
+- **TICKET-08:** Cortical and Blastema Primary Replication Audit
+- **TICKET-09:** Quantitative Parameterization and Operational Demarcation of Predictions
+- **TICKET-10:** Test Harness Simulation Calibration & Epistemic Demarcation Transparency
 
 All numerical metrics, scale models, and predictions are evaluated deterministically in `scripts/compiler_gap_solver.py` and tested via `scripts/test_compiler_gap.py`.
 

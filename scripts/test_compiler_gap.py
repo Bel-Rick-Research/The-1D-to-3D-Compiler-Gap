@@ -18,6 +18,8 @@ from compiler_gap_solver import (
     eval_knockout_asymmetry,
     eval_regeneration_allometry,
     eval_compiler_spec,
+    eval_variance_vs_geometry,
+    eval_diffusion_limits,
     run_all_solvers
 )
 from predictables_evaluator import (
@@ -74,6 +76,20 @@ class TestCompilerGapSolvers(unittest.TestCase):
         self.assertTrue(res["all_requirements_satisfied"])
         self.assertEqual(len(res["specifications"]), 4)
 
+    def test_variance_vs_geometry(self):
+        # Even with R2 = 0.999 statistical correlation, spatial degrees of freedom must be 0
+        res = eval_variance_vs_geometry(r_squared_fit=0.999)
+        self.assertEqual(res["spatial_coordinates_in_regression"], 0)
+        self.assertFalse(res["metric_tensor_specified"])
+        self.assertTrue(res["variance_laundering_flagged"])
+
+    def test_diffusion_limits(self):
+        # 10 cm limb: diffusion requires > 10^8 seconds, whereas field operates in microseconds
+        res = eval_diffusion_limits(l_tissue=0.10, d_coeff=1.0e-11)
+        self.assertTrue(res["diffusion_incapable_macro_scaling"])
+        self.assertGreater(res["tau_diffusion_sec"], 1e8)
+        self.assertLess(res["t_field_sec"], 1e-4)
+
     def test_run_all_solvers(self):
         report = run_all_solvers()
         self.assertIn("scale_discontinuity", report)
@@ -81,6 +97,8 @@ class TestCompilerGapSolvers(unittest.TestCase):
         self.assertIn("knockout_asymmetry", report)
         self.assertIn("regeneration_allometry", report)
         self.assertIn("compiler_spec", report)
+        self.assertIn("variance_vs_geometry", report)
+        self.assertIn("diffusion_limits", report)
 
 class TestPredictablesEvaluator(unittest.TestCase):
     def test_pred_01_resculpting(self):

@@ -159,6 +159,8 @@ def build_pdf():
         border-radius: 3px;
         line-height: 1.35;
         white-space: pre-wrap;
+        page-break-inside: avoid;
+        break-inside: avoid;
     }}
     table {{
         width: 100%;

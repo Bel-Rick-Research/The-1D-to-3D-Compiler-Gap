@@ -153,9 +153,9 @@ if __name__ == "__main__":
     print("1D-TO-3D COMPILER GAP — PREDICTABLES EVALUATOR (PRED-01 to PRED-04)")
     print("=" * 75)
     for p in results["predictions"]:
-        status = "PASSED / SUPPORTED" if p["supported"] else "FALSIFIED / FAILED"
+        status = "LOGIC VERIFIED (AWAITING PHYSICAL TRIAL)" if p["supported"] else "FALSIFICATION TRIGGERED"
         print(f"[{p['id']}] {p['title']:<50} : {status}")
-        print(f"       Verdict: {p['demarcation_verdict']}")
+        print(f"       Threshold Evaluation: {p['demarcation_verdict']}")
     print("=" * 75)
-    print(f"Overall Model Demarcation Integrity: {'AIRTIGHT' if results['all_supported'] else 'VULNERABLE'}")
+    print(f"Overall Demarcation Protocol: {'PREREGISTERED & MUTUALLY EXCLUSIVE' if results['all_supported'] else 'VULNERABLE'}")
     print("=" * 75)

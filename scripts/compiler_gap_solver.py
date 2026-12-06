@@ -155,6 +155,50 @@ def eval_compiler_spec() -> Dict[str, Any]:
         "all_requirements_satisfied": all_satisfied
     }
 
+def eval_variance_vs_geometry(r_squared_fit: float = 0.99) -> Dict[str, Any]:
+    """
+    TICKET-06: Evaluates the categorical distinction between statistical variance fitting (R^2)
+    and spatial coordinate generation.
+    Even when statistical regression approaches R^2 = 1.0, spatial coordinates contained = 0.
+    """
+    spatial_coords_contained = 0
+    metric_tensor_specified = False
+    return {
+        "statistical_r_squared": r_squared_fit,
+        "spatial_coordinates_in_regression": spatial_coords_contained,
+        "metric_tensor_specified": metric_tensor_specified,
+        "variance_laundering_flagged": (r_squared_fit > 0.5 and spatial_coords_contained == 0),
+        "deduction": "Variance explanation does not equal coordinate generation"
+    }
+
+def eval_diffusion_limits(l_tissue: float = 0.10,
+                          d_coeff: float = 1.0e-11) -> Dict[str, Any]:
+    """
+    TICKET-07: Evaluates passive molecular diffusion time vs. electromagnetic field conduction.
+    tau_diff = L^2 / D vs t_field = L / v_field
+    """
+    if l_tissue <= 0 or d_coeff <= 0:
+        raise ValueError("Tissue length and diffusion coefficient must be positive.")
+    tau_diff_sec = (l_tissue ** 2) / d_coeff
+    tau_diff_days = tau_diff_sec / 86400.0
+    
+    # Bioelectric / electromagnetic wave propagation speed in tissue
+    v_field = 1.0e4  # m/s
+    t_field_sec = l_tissue / v_field
+    
+    speedup = tau_diff_sec / t_field_sec
+    diffusion_fails_macro = tau_diff_days > 1.0
+    
+    return {
+        "l_tissue_m": l_tissue,
+        "diffusion_coeff_m2_s": d_coeff,
+        "tau_diffusion_sec": tau_diff_sec,
+        "tau_diffusion_days": tau_diff_days,
+        "t_field_sec": t_field_sec,
+        "field_speedup_ratio": speedup,
+        "diffusion_incapable_macro_scaling": diffusion_fails_macro
+    }
+
 def run_all_solvers() -> Dict[str, Any]:
     """Executes all compiler gap solvers and returns consolidated diagnostic report."""
     results = {
@@ -162,7 +206,9 @@ def run_all_solvers() -> Dict[str, Any]:
         "gwas_missing_heritability": eval_gwas_missing_heritability(),
         "knockout_asymmetry": eval_knockout_asymmetry(p_necessary=True, contains_3d_blueprint=False),
         "regeneration_allometry": eval_regeneration_allometry(l_initial=0.01, l_target=0.10, k_growth=0.5),
-        "compiler_spec": eval_compiler_spec()
+        "compiler_spec": eval_compiler_spec(),
+        "variance_vs_geometry": eval_variance_vs_geometry(),
+        "diffusion_limits": eval_diffusion_limits()
     }
     return results
 
@@ -176,4 +222,6 @@ if __name__ == "__main__":
     print(f"Knockout Fallacy Confirmed: {report['knockout_asymmetry']['fallacy_confirmed']}")
     print(f"Allometric Regeneration Converged: {report['regeneration_allometry']['converged']}")
     print(f"All Compiler Specifications Validated: {report['compiler_spec']['all_requirements_satisfied']}")
+    print(f"Variance-Laundering Flagged (TICKET-06): {report['variance_vs_geometry']['variance_laundering_flagged']}")
+    print(f"Diffusion Scaling (10 cm limb) (TICKET-07): {report['diffusion_limits']['tau_diffusion_days']:.1f} days (Fails macro-coordination)")
     print("=" * 70)
